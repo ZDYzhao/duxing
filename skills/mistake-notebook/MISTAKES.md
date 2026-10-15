@@ -4,6 +4,24 @@
 
 ---
 
+### 2026-10-15 · 拼音写错：笃行误拼为 duixing
+- **场景**：给 GitHub 仓库和编排技能起英文标识
+- **错误行为**：凭印象把「笃行」拼成 duixing（多了 i），用户指出才更正为 duxing
+- **正确做法**：中文术语转拼音/英文标识时，先核对标准拼音再动手；专有名词定稿前让用户确认一次
+- **证据**：2026-10-15 用户指出仓库名拼写错误，已改名 ZDYzhao/duxing
+
+### 2026-10-15 · git 走 schannel 推送 GitHub 连接被重置
+- **场景**：用户真实会话里 git push 到 github.com，curl 同网络 1 秒连通，git 却卡 21 秒报 "Failed to connect port 443"
+- **错误行为**：先用默认 schannel 后端反复重试推送，浪费时间
+- **正确做法**：GitHub 推送一律加 `-c http.sslBackend=openssl`（怀疑路由器透明代理拦截 git schannel 指纹）；沙箱内 HTTPS 本身受限，推送须在用户会话执行
+- **证据**：执行 e1bbdb43 后续推送实测，openssl 后端一次成功
+
+### 2026-10-15 · PowerShell 管道喂 git credential fill 报 missing protocol field
+- **场景**：想从凭据管理器取 GitHub 令牌调 API 改仓库名
+- **错误行为**：`"protocol=https`nhost=github.com`n`n" | git credential fill`，PS 管道编码把输入搞乱，git 报 "missing protocol field"
+- **正确做法**：把输入写成 ASCII/LF 临时文件，用 `cmd /c "git credential fill < file"` 读取；令牌只进变量不显示不落地
+- **证据**：2026-10-15 仓库改名 first-try-right → duixing 时实测复现并修复
+
 ### 2026-10-15 · PowerShell 混用 -LiteralPath 与 -Include 导致过滤失效
 - **场景**：Get-ChildItem 递归核查技能包文件，想按文件名过滤
 - **错误行为**：`Get-ChildItem -LiteralPath ... -Recurse -Include *.md`，结果返回全部文件，过滤完全失效且无报错
