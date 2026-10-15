@@ -1,0 +1,56 @@
+# 笃行（DuXing）Skills
+
+让 AI「一次做对、结论可信、越用越强」的技能集。名字取自《中庸》：博学之，审问之，慎思之，明辨之，**笃行**之。
+
+一套 PDCA 工作方法，封装为四个**平台无关的 SKILL.md 技能**，任何支持技能/指令机制的 AI 都可加载使用（Claude Skills、Cursor、YOYO Claw、自定义 GPTs 指令等）。
+
+## 核心理念：PDCA 闭环
+
+```
+P (计划)  first-try-right   先对齐再动手，拒绝返工        ← 5W2H 定目标
+D (执行)  mistake-notebook  动手前翻错题本，规避前车之鉴   ← 5S 维护
+C (检查)  evidence-first    交活前溯源核查，每条结论有据
+A (处置)  mistake-notebook  确认的坑立即记录，成为下次 D 的输入
+        ↺ 错题回流，系统随使用自我进化
+```
+
+## 技能一览
+
+| 技能 | PDCA 角色 | 一句话 |
+|---|---|---|
+| [duixing-core](skills/duixing-core/SKILL.md) | 编排层（可选） | 按 PDCA 循环调度下面三个技能 |
+| [first-try-right](skills/first-try-right/SKILL.md) | P · 计划 | 一遍成：定目标（5W2H）→定路径→细化→需求卡，四级确认后才执行 |
+| [evidence-first](skills/evidence-first/SKILL.md) | C · 检查 | 证据优先：每条结论可溯源，给不出证据就标「待核实」 |
+| [mistake-notebook](skills/mistake-notebook/SKILL.md) | D/A · 执行与处置 | 错题本：确认的坑立即记，同类操作前先翻，按 5S 循环维护 |
+
+三个功能技能各自独立可用；`duixing-core` 是可选的编排层，把三者串成闭环。
+
+## 安装
+
+**通用方式**：把需要的技能文件夹复制到你的 AI 平台的技能/指令目录，或将 `SKILL.md` 内容作为系统指令注入。
+
+**YOYO Claw**：客户端「设置 → 技能管理 → 导入技能」，选择对应技能文件夹（或打包的 ZIP）。
+
+每个技能目录内含自己的 `README.md`（实战案例）和 `SETUP.md`（配置方法）。
+
+## 目录结构
+
+```
+skills/
+├── duixing-core/       # PDCA 编排层（可选）
+├── first-try-right/    # P · 一遍成（含追问/技术选型参考文档）
+├── evidence-first/     # C · 证据优先
+└── mistake-notebook/   # D/A · 错题本（含 MISTAKES.md 实例）
+```
+
+## 真实案例
+
+三个功能技能均为当天开发、当天实战验证：
+
+- first-try-right：真实任务验证（邮件返工根因分析）→ [实录](skills/first-try-right/docs/transcripts.md)
+- evidence-first：真实 bug 驱动（假核对结论被逐图推翻）→ [实录](skills/evidence-first/docs/transcripts.md)
+- mistake-notebook：22 个真实 bug 记录的复盘 → [实录](skills/mistake-notebook/docs/transcripts.md)
+
+## License
+
+MIT — 见各技能目录内的 LICENSE 文件。
