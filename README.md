@@ -18,12 +18,12 @@ A (处置)  mistake-notebook  确认的坑立即记录，成为下次 D 的输�
 
 | 技能 | PDCA 角色 | 一句话 |
 |---|---|---|
-| [duixing-core](skills/duixing-core/SKILL.md) | 编排层（可选） | 按 PDCA 循环调度下面三个技能 |
+| [duxing-core](skills/duxing-core/SKILL.md) | 编排层（可选） | 按 PDCA 循环调度下面三个技能 |
 | [first-try-right](skills/first-try-right/SKILL.md) | P · 计划 | 一遍成：定目标（5W2H）→定路径→细化→需求卡，四级确认后才执行 |
 | [evidence-first](skills/evidence-first/SKILL.md) | C · 检查 | 证据优先：每条结论可溯源，给不出证据就标「待核实」 |
 | [mistake-notebook](skills/mistake-notebook/SKILL.md) | D/A · 执行与处置 | 错题本：确认的坑立即记，同类操作前先翻，按 5S 循环维护 |
 
-三个功能技能各自独立可用；`duixing-core` 是可选的编排层，把三者串成闭环。
+三个功能技能各自独立可用；`duxing-core` 是可选的编排层，把三者串成闭环。
 
 ## 安装
 
@@ -37,7 +37,7 @@ A (处置)  mistake-notebook  确认的坑立即记录，成为下次 D 的输�
 
 ```
 skills/
-├── duixing-core/       # PDCA 编排层（可选）
+├── duxing-core/       # PDCA 编排层（可选）
 ├── first-try-right/    # P · 一遍成（含追问/技术选型参考文档）
 ├── evidence-first/     # C · 证据优先
 └── mistake-notebook/   # D/A · 错题本（含 MISTAKES.md 实例）

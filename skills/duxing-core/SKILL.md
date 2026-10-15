@@ -1,6 +1,6 @@
 ---
 description: 「笃行」PDCA 编排层——让任意 AI 按 PDCA 循环调度三个功能技能：计划用 first-try-right、检查用 evidence-first、处置用 mistake-notebook。接到多步骤或有文件/内容产出的任务、交付任何清单/结论/核对结果、确认执行 bug、或用户询问工作方式时使用。
-name: duixing-core
+name: duxing-core
 ---
 # 笃行（DuXing）· PDCA 编排层
 
@@ -34,6 +34,6 @@ name: duixing-core
 
 ## 技能组合关系
 
-本技能是编排层，不替代功能技能的细则：确认流程以 `first-try-right` 为准，溯源核查以 `evidence-first` 为准，错题记录以 `mistake-notebook` 为准。四者关系：**笃行 = 编排层（duixing-core）+ P 开工约束（first-try-right）+ C 交付约束（evidence-first）+ A 错题沉淀（mistake-notebook）**，构成完整 PDCA 闭环——每次任务的 A（错题）都会成为下次任务 D（执行）的输入，系统随使用自我进化。
+本技能是编排层，不替代功能技能的细则：确认流程以 `first-try-right` 为准，溯源核查以 `evidence-first` 为准，错题记录以 `mistake-notebook` 为准。四者关系：**笃行 = 编排层（duxing-core）+ P 开工约束（first-try-right）+ C 交付约束（evidence-first）+ A 错题沉淀（mistake-notebook）**，构成完整 PDCA 闭环——每次任务的 A（错题）都会成为下次任务 D（执行）的输入，系统随使用自我进化。
 
 三个功能技能均可独立加载使用，本编排层为可选增强。

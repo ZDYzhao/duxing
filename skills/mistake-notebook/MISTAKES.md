@@ -4,9 +4,9 @@
 
 ---
 
-### 2026-10-15 · 拼音写错：笃行误拼为 duixing
+### 2026-10-15 · 拼音写错：笃行误拼为 duxing
 - **场景**：给 GitHub 仓库和编排技能起英文标识
-- **错误行为**：凭印象把「笃行」拼成 duixing（多了 i），用户指出才更正为 duxing
+- **错误行为**：凭印象把「笃行」拼成 duxing（多了 i），用户指出才更正为 duxing
 - **正确做法**：中文术语转拼音/英文标识时，先核对标准拼音再动手；专有名词定稿前让用户确认一次
 - **证据**：2026-10-15 用户指出仓库名拼写错误，已改名 ZDYzhao/duxing
 
@@ -20,7 +20,7 @@
 - **场景**：想从凭据管理器取 GitHub 令牌调 API 改仓库名
 - **错误行为**：`"protocol=https`nhost=github.com`n`n" | git credential fill`，PS 管道编码把输入搞乱，git 报 "missing protocol field"
 - **正确做法**：把输入写成 ASCII/LF 临时文件，用 `cmd /c "git credential fill < file"` 读取；令牌只进变量不显示不落地
-- **证据**：2026-10-15 仓库改名 first-try-right → duixing 时实测复现并修复
+- **证据**：2026-10-15 仓库改名 first-try-right → duxing 时实测复现并修复
 
 ### 2026-10-15 · PowerShell 混用 -LiteralPath 与 -Include 导致过滤失效
 - **场景**：Get-ChildItem 递归核查技能包文件，想按文件名过滤
