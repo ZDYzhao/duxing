@@ -1,0 +1,4 @@
+{
+  "scan_roots": ["~/.magicore/accounts/*/skills"],
+  "exclude": []
+}

@@ -2,7 +2,7 @@
 
 让 AI「一次做对、结论可信、越用越强」的技能集。名字取自《中庸》：博学之，审问之，慎思之，明辨之，**笃行**之。
 
-一套 PDCA 工作方法，封装为四个**平台无关的 SKILL.md 技能**，任何支持技能/指令机制的 AI 都可加载使用（Claude Skills、Cursor、YOYO Claw、自定义 GPTs 指令等）。
+一套 PDCA 工作方法，封装为五个**平台无关的 SKILL.md 技能**，任何支持技能/指令机制的 AI 都可加载使用（Claude Skills、Cursor、YOYO Claw、自定义 GPTs 指令等）。
 
 ## 核心理念：PDCA 闭环
 
@@ -22,8 +22,9 @@ A (处置)  mistake-notebook  确认的坑立即记录，成为下次 D 的输�
 | [first-try-right](skills/first-try-right/SKILL.md) | P · 计划 | 一遍成：定目标（5W2H）→定路径→细化→需求卡，四级确认后才执行 |
 | [evidence-first](skills/evidence-first/SKILL.md) | C · 检查 | 证据优先：每条结论可溯源，给不出证据就标「待核实」 |
 | [mistake-notebook](skills/mistake-notebook/SKILL.md) | D/A · 执行与处置 | 错题本：确认的坑立即记，同类操作前先翻，按 5S 循环维护 |
+| [skill-router](skills/skill-router/SKILL.md) | 装备层（可选） | 技能路由：动手前自动检索本机技能库，选对工具再开工 |
 
-三个功能技能各自独立可用；`duxing-core` 是可选的编排层，把三者串成闭环。
+四个功能技能各自独立可用；`duxing-core` 是可选的编排层，把 PDCA 三者串成闭环；`skill-router` 是可选的装备层，与 first-try-right 联动，在「定路径」阶段就为子任务标定执行技能，缺工具当场暴露不返工。
 
 ## 安装
 
@@ -40,16 +41,18 @@ skills/
 ├── duxing-core/       # PDCA 编排层（可选）
 ├── first-try-right/    # P · 一遍成（含追问/技术选型参考文档）
 ├── evidence-first/     # C · 证据优先
-└── mistake-notebook/   # D/A · 错题本（含 MISTAKES.md 实例）
+├── mistake-notebook/   # D/A · 错题本（含 MISTAKES.md 实例）
+└── skill-router/       # 装备层 · 技能路由（含索引构建脚本）
 ```
 
 ## 真实案例
 
-三个功能技能均为当天开发、当天实战验证：
+功能技能均为开发当天实战验证：
 
 - first-try-right：真实任务验证（邮件返工根因分析）→ [实录](skills/first-try-right/docs/transcripts.md)
 - evidence-first：真实 bug 驱动（假核对结论被逐图推翻）→ [实录](skills/evidence-first/docs/transcripts.md)
 - mistake-notebook：22 个真实 bug 记录的复盘 → [实录](skills/mistake-notebook/docs/transcripts.md)
+- skill-router：105 技能全库索引 + 新鲜度快检当场抓到 105 vs 106 漂移 → [实录](skills/skill-router/docs/transcripts.md)
 
 ## License
 
