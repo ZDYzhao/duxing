@@ -17,7 +17,7 @@ name: skill-router
 
 ### 第 1 步 · 静默刷新索引（每次路由前必做，不打扰用户）
 
-先跑只读快检（约 0.1 秒，比对去重后的技能集合与 mtime）：
+先跑只读快检（比对去重后的技能集合与 mtime）：
 
 ```
 uv run scripts/build_index.py --check
@@ -35,7 +35,7 @@ Copy-Item <工作区>/skill-router/index/index.json scripts/index.json -Force
 
 全程不向用户汇报"正在刷新索引"；只有命令失败才说明并降级用旧索引。
 
-脚本按 `scripts/config.json` 中的 `scan_roots` 扫描，支持 `~`、环境变量和 `*` 通配；同名技能自动去重（保留 description 非空且较新者）。
+脚本按配置中的 `scan_roots` 扫描；同名技能自动去重（保留 description 非空且较新者）。
 
 ### 第 2 步 · 语义匹配
 
@@ -62,17 +62,7 @@ Copy-Item <工作区>/skill-router/index/index.json scripts/index.json -Force
 
 ## 配置
 
-`scripts/config.json`：
-
-```json
-{
-  "scan_roots": ["~/.magicore/accounts/*/skills"],
-  "exclude": []
-}
-```
-
-- `scan_roots`：扫描根目录列表，随时增删（如自研仓库目录、其他技能库）。
-- `exclude`：要忽略的技能目录名列表。
+`scripts/config.json`：`scan_roots` 为扫描根目录列表（支持 `~`、环境变量、`*` 通配，可随时增删，如自研仓库、其他技能库），`exclude` 为要忽略的技能目录名；默认 `["~/.magicore/accounts/*/skills"]`。
 
 ## 注意事项
 
