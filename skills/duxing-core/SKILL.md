@@ -17,7 +17,7 @@ name: duxing-core
 1. **P · 计划**：接到多步骤或有文件/内容产出的任务时，调用 `first-try-right` 技能：依次完成定目标（5W2H 核对）、定路径、细化路径、执行需求卡四级确认，用户确认后才执行；一句话问答不触发。
 2. **D · 执行**：按确认的需求卡执行；动手做某类操作前翻阅 `mistake-notebook` 的 MISTAKES.md，规避已记录的前车之鉴。
 3. **C · 检查**：交付任何清单、结论、核对结果前，调用 `evidence-first` 技能核查：每条结论带证据出处；引用历史结论先搜原话；涉图先核图；涉文档先搜原文；给不出证据的标「待核实」。
-4. **A · 处置**：任务完成后对照需求卡验收标准逐条自查，不达标自己改掉；执行中确认的 bug/问题立即记入 `mistake-notebook`（先检索去重）；结论性经验沉淀为决策记录。
+4. **A · 处置**：任务完成后对照需求卡验收标准逐条自查，不达标自己改掉；执行中确认的 bug/问题立即记入 `mistake-notebook`（先检索去重、重现则计数 +1）；验证有效的新做法记为经验条目，并按 **SDCA（Standardize-Do-Check-Act）** 评估标准化：通用规则升格进对应技能的 SKILL.md 正文/模板，固化为下次任务的标准动作；一次性细节只留条目。结论性经验沉淀为决策记录。
 
 ## 输出格式
 
@@ -34,6 +34,6 @@ name: duxing-core
 
 ## 技能组合关系
 
-本技能是编排层，不替代功能技能的细则：确认流程以 `first-try-right` 为准，溯源核查以 `evidence-first` 为准，错题记录以 `mistake-notebook` 为准。四者关系：**笃行 = 编排层（duxing-core）+ P 开工约束（first-try-right）+ C 交付约束（evidence-first）+ A 错题沉淀（mistake-notebook）**，构成完整 PDCA 闭环——每次任务的 A（错题）都会成为下次任务 D（执行）的输入，系统随使用自我进化。
+本技能是编排层，不替代功能技能的细则：确认流程以 `first-try-right` 为准，溯源核查以 `evidence-first` 为准，错题记录以 `mistake-notebook` 为准。四者关系：**笃行 = 编排层（duxing-core）+ P 开工约束（first-try-right）+ C 交付约束（evidence-first）+ A 错题沉淀（mistake-notebook）**，构成完整 PDCA 闭环——每次任务的 A（错题/经验）都会成为下次任务 D（执行）的输入，经验证有效的改进经 SDCA 标准化回写技能本体，系统随使用自我进化。
 
 三个功能技能均可独立加载使用，本编排层为可选增强。
