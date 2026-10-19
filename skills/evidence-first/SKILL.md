@@ -4,6 +4,8 @@ name: evidence-first
 ---
 # 证据先行（Evidence First）
 
+> 版本：v2.1 @ 2026-10-19
+
 ## 触发场景
 
 满足任一条件时，必须执行本流程：
