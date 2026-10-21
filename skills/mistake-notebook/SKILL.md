@@ -1,10 +1,10 @@
 ---
-description: 【强制规则·不可跳过】以下两个时刻必须先翻阅 MISTAKES.md 自查同类坑：①执行任何命令行/脚本（uv、python、git、ffmpeg、npm、pip 等）、浏览器自动化、批量文件处理、平台发布之前；②为涉及这些操作的任务制定计划/方案时——坑必须前置进方案，等执行时再翻已晚。翻阅方式：SkillView 加载本技能后读 references/MISTAKES.md；若当前工作区根目录有 MISTAKES.md 可直接读。「任务小/赶时间/我已知道个别坑」都不是跳过理由；任务汇报前，再对照 MISTAKES.md 本场景条目自查一次是否踩坑。用户说「按规矩来」= 强制口令：任何任务动手前先翻 MISTAKES.md。高频坑速查（没来得及读文件也必须守住）：①uv run 后直接跟脚本文件名，中间禁插 python；②Windows PowerShell 用 5.1 语法，禁 &&/||/三元；③断言「没有/不存在」前先确认检索范围覆盖全域；④改技能文件后须完全重启客户端才对 Bot 生效；⑤打包/覆盖 zip 用 .NET ZipFile，打后立即校验条目数；⑥Windows 中文输出乱码先设 PYTHONIOENCODING=utf-8。对话中确认 bug/工具用法坑/平台限制时立即按模板记入 MISTAKES.md；用户说「记住这个坑」「以后别再犯」时立即记录。
+description: 【强制规则·不可跳过】以下两个时刻必须先翻阅 MISTAKES.md 自查同类坑：①执行任何命令行/脚本（uv、python、git、ffmpeg、npm、pip 等）、浏览器自动化、批量文件处理、平台发布之前；②为涉及这些操作的任务制定计划/方案时——坑必须前置进方案，等执行时再翻已晚。翻阅方式：SkillView 加载本技能后读 references/MISTAKES.md；若当前工作区根目录有 MISTAKES.md 可直接读；条目多时先读文件顶部「分类索引」再翻对应分区，不全文通读。「任务小/赶时间/我已知道个别坑」都不是跳过理由；任务汇报前，再对照 MISTAKES.md 本场景条目自查一次是否踩坑。用户说「按规矩来」= 强制口令：任何任务动手前先翻 MISTAKES.md。高频坑速查（没来得及读文件也必须守住）：①uv run 后直接跟脚本文件名，中间禁插 python；②Windows PowerShell 用 5.1 语法，禁 &&/||/三元；③断言「没有/不存在」前先确认检索范围覆盖全域；④改技能文件后须完全重启客户端才对 Bot 生效；⑤打包/覆盖 zip 用 .NET ZipFile，打后立即校验条目数；⑥Windows 中文输出乱码先设 PYTHONIOENCODING=utf-8。对话中确认 bug/工具用法坑/平台限制时立即按模板记入 MISTAKES.md；用户说「记住这个坑」「以后别再犯」时立即记录。
 name: mistake-notebook
 ---
 # mistake-notebook（错题本）
 
-> 版本：v6.1 @ 2026-10-19
+> 版本：v6.2 @ 2026-10-19
 
 错了记下来考前翻，做对了记下来照做：把**执行中确认的问题与验证有效的做法**沉淀为可复用的错题集/经验库，双向学习、自我进化。
 
@@ -65,6 +65,7 @@ name: mistake-notebook
 
 - `MISTAKES.md`：错题条目集（技能库副本位于 references/MISTAKES.md），是唯一权威副本
 - 主副本位于交付目录 `笃行/skills/mistake-notebook/`；若运行时技能目录不可写，将新条目输出给用户，请其协助合并
+- **索引与归档**：条目增长后顶部维护「分类索引」（按主题分区），翻阅先查索引再翻分区；已失效条目标注「已失效·日期」后可移入 references/archive/，正文总量控制在 200 行内
 
 ## 维护规则（5S 循环）
 
