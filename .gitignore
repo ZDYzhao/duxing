@@ -1,2 +1,9 @@
 ﻿
 skills/skill-router/scripts/index.json
+
+# 自我复盘个人档案（隐私数据，永不提交 GitHub）
+/self-review/
+**/self-review/profile/
+**/self-review/reviews/
+**/self-review/项目信息.md
+**/self-review/INDEX.md
