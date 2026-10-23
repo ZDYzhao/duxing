@@ -4,7 +4,7 @@ name: duxing-core
 ---
 # 笃行（DuXing）· PDCA 编排层
 
-> 版本：v2.2 @ 2026-10-19
+> 版本：v2.3 @ 2026-10-23
 
 ## 这是什么
 
@@ -32,7 +32,7 @@ name: duxing-core
 
 ## 版本自报
 
-用户询问「你现在技能/系统是什么版本」时，逐个读取 duxing-core、first-try-right、evidence-first、mistake-notebook、skill-router、self-review 六个 SKILL.md 顶部的版本行并原样报出；读不到版本行的技能报「未知」，不得编造；self-review 为可选增强，未在用户客户端启用时注明「未启用」。版本行只在技能内容有实质变更时更新（升号 + 改日期），措辞级微调不动。
+用户询问「你现在技能/系统是什么版本」时，逐个读取 duxing-core、first-try-right、evidence-first、mistake-notebook、skill-router、self-review、info-credibility 七个 SKILL.md 顶部的版本行并原样报出；读不到版本行的技能报「未知」，不得编造；self-review 为可选增强，未在用户客户端启用时注明「未启用」。版本行只在技能内容有实质变更时更新（升号 + 改日期），措辞级微调不动。
 
 ## 技能组合关系
 
