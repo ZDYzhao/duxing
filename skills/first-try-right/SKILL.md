@@ -2,7 +2,7 @@
 description: 「一遍成」——先确认后动手，先框架后细节，减少返工。触发场景：①多步骤任务；②任何将新建/修改文件、代码、配置、内容的任务——动手前必须先出第1级框架卡等确认，禁止直接开写；③用户说：先确认再做、一遍成、别返工、align first、confirm before doing。一句话问答、单步查询不触发。
 name: first-try-right
 ---
-> 版本：v1.4 @ 2026-10-24
+> 版本：v1.5 @ 2026-10-25（修：templates/project/ 模板内置入包，独立安装不再悬空）
 
 ## 核心流程（固定顺序，不可跳级）
 
@@ -45,9 +45,9 @@ name: first-try-right
 
 ## 记忆
 
-项目类任务必须维护**项目记忆文件**（模板：`templates/project/项目信息.md`）：
+项目类任务必须维护**项目记忆文件**（模板已随包内置：`templates/project/项目信息.md`、`templates/project/INDEX.md`）：
 
 - **项目信息.md**：项目规则 + 「当前交接」段 + 决策记录。任务结束时必更新交接段（进度/刚做完/下一步/坑），换会话后读它即恢复上下文
 - **体量红线**：项目信息全文 ≤25KB，「当前交接」段 ≤4KB，超线把旧内容搬进 archive/
-- **索引**：文档密集目录（>30 个文档）必须维护 INDEX.md（模板：`templates/project/INDEX.md`）；temp/cache/backup/草稿类文件豁免不索引
+- **索引**：文档密集目录（>30 个文档）必须维护 INDEX.md；temp/cache/backup/草稿类文件豁免不索引
 - 一次性任务的通用经验仍记 `docs/decisions-<主题>.md`，不写细节流水
