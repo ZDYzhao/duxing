@@ -5,7 +5,7 @@ description: 「笃行」PDCA 编排层（完整版）——让任意 AI 按 PDC
 
 # 笃行（DuXing）· PDCA 编排层 · 完整版
 
-> 版本：v3.0 @ 2026-10-25（完整版：解除赛事字数限制，恢复全部细则、示例与反模式；参赛精简版为 v2.5）
+> 版本：v3.0 @ 2026-10-25（完整版：全量细则、示例与反模式）
 > 定位：**编排层**。本技能只规定「什么时候调用哪个技能、按什么顺序、交付什么形态」，具体操作细则以各功能技能为准，不替代、不重复。
 
 ## 这是什么
@@ -19,7 +19,7 @@ description: 「笃行」PDCA 编排层（完整版）——让任意 AI 按 PDC
 | 日省 | 错题与经验沉淀，不复发 | mistake-notebook | A（处置） |
 | 笃行 | 按确认的方案稳妥交付 | 本编排层 | D（执行） |
 
-不绑定任何平台或 Bot 形态：任何支持技能/指令机制的 AI（Claude Skills、Cursor、YOYO Claw、自定义 GPTs 指令等）加载后即可按 PDCA 循环组织任务。三个功能技能均可独立加载使用，本编排层为可选增强。
+不绑定任何平台或 Bot 形态：任何支持技能/指令机制的 AI 平台（Claude Skills、Cursor、自定义 GPTs 指令等）加载后即可按 PDCA 循环组织任务。三个功能技能均可独立加载使用，本编排层为可选增强。
 
 ## 适用与不适用
 
@@ -114,7 +114,7 @@ description: 「笃行」PDCA 编排层（完整版）——让任意 AI 按 PDC
 
 ## 版本自报
 
-用户询问「你现在技能/系统是什么版本」时，逐个读取 duxing-core、first-try-right、evidence-first、mistake-notebook、skill-router、self-review、info-credibility 七个 SKILL.md 顶部的版本行并**原样报出**；读不到版本行的技能报「未知」，不得编造；self-review 与 info-credibility 为可选增强，未在用户客户端启用时注明「未启用」。版本行只在技能内容有实质变更时更新（升号 + 改日期），措辞级微调不动。
+用户询问「你现在技能/系统是什么版本」时，逐个读取 duxing-core、first-try-right、evidence-first、mistake-notebook、skill-router、self-review、info-credibility 七个 SKILL.md 顶部的版本行并**原样报出**；读不到版本行的技能报「未知」，不得编造；self-review 与 info-credibility 为可选增强，未启用时注明「未启用」。版本行只在技能内容有实质变更时更新（升号 + 改日期），措辞级微调不动。
 
 ## 技能组合关系
 
