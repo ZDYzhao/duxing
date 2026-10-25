@@ -8,6 +8,18 @@
 - **正确做法**：中文术语转拼音/英文标识时，先核对标准拼音再动手；专有名词定稿前让用户确认一次
 - **证据**：2026-10-15 用户指出仓库名拼写错误，已改名 ZDYzhao/duxing
 
+### 2026-10-15 · PowerShell 管道喂 git credential fill 报 missing protocol field
+- **场景**：想从凭据管理器取 GitHub 令牌调 API 改仓库名
+- **错误行为**：`"protocol=https`nhost=github.com`n`n" | git credential fill`，PS 管道编码把输入搞乱，git 报 "missing protocol field"
+- **正确做法**：把输入写成 ASCII/LF 临时文件，用 `cmd /c "git credential fill < file"` 读取；令牌只进变量不显示不落地
+- **证据**：2026-10-15 仓库改名 first-try-right → duxing 时实测复现并修复
+
+### 2026-10-15 · PowerShell 混用 -LiteralPath 与 -Include 导致过滤失效
+- **场景**：Get-ChildItem 递归核查技能包文件，想按文件名过滤
+- **错误行为**：`Get-ChildItem -LiteralPath ... -Recurse -Include *.md`，结果返回全部文件，过滤完全失效且无报错
+- **正确做法**：用 `-Filter` 代替 `-Include`，或先递归再用 `Where-Object` 过滤；用 `-Include` 时必须配 `-Path` 且路径带通配符
+- **证据**：2026-10-15 笃行技能包核查时实测复现
+
 ### 2026-10-15 · 小红书创作平台上传后标签页跳回「上传视频」
 - **场景**：代发小红书图文笔记，上传图片后继续操作
 - **错误行为**：假设标签页状态保持，直接触发下一步，实际页面已跳回「上传视频」标签
