@@ -2,6 +2,14 @@
 
 > 记录执行过程中**确认过**的 bug 与问题。新的在前。写入前先检索去重。
 
+### 2026-10-28 · 用 Set-Content 改 DSH 的 profile/package.json，BOM 让客户端启动即 fatal
+- **类型**：错题
+- **场景**：给 DSH 装本地插件，用 PowerShell 改了 `~/.dsh/profiles/desktop/package.json`
+- **问题/做法**：`Set-Content -Encoding UTF8`（PS 5.1）写出的是**带 BOM** 的 UTF-8；DSH 启动走 `readProfileManifest` → `JSON.parse` 直接 SyntaxError → 客户端 fatal 崩溃，弹窗还误导"请重装"。报错乱码以 `锘` 开头正是 BOM 被当 GBK 显示
+- **正确做法**：写任何会被 Node/JSON.parse 消费的文件，一律 `[IO.File]::WriteAllText($p,$t,(New-Object Text.UTF8Encoding $false))`；改完**验前三字节不是 EF BB BF**；这类崩溃先查 BOM，别重装
+- **复发/复用**：2（同族坑：2026-10-24「中文 .ps1 无 BOM」——两次都是 BOM，一次害脚本、一次害客户端）
+- **证据**：崩溃日志 `crash-2026-10-27T17-08-47-498Z-host.log`；文件 mtime 01:07:25 与崩溃 01:08 吻合；去 BOM 后启动恢复
+
 ## 分类索引（先定位分区，再翻条目）
 
 - **沙箱/环境**：盘符沙箱不可见误报（10-19）、TEMP 跨调用不共享（10-17）、ListSkills 快照（10-17）、daemon 快照技能库（10-17）
