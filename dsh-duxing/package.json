@@ -1,0 +1,33 @@
+{
+  "name": "dsh-duxing",
+  "version": "0.1.0",
+  "private": true,
+  "description": "「笃行」技能包：PDCA 编排（duxing-core）＋ 一遍成/证据先行/错题本三个功能技能 ＋ 技能路由（skill-router），以 DeepSeek Harness 插件形式随包装载。",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./skills/*": "./skills/*"
+  },
+  "files": [
+    "index.js",
+    "skills",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "duxing",
+    "pdca",
+    "workflow"
+  ],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
