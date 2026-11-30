@@ -7,3 +7,6 @@ skills/skill-router/scripts/index.json
 **/self-review/reviews/
 **/self-review/项目信息.md
 **/self-review/INDEX.md
+
+# skill-router 的本机技能索引（运行 build_index.py 生成，含本机技能清单，不提交）
+**/skill-router/scripts/index.json

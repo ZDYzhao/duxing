@@ -2,7 +2,7 @@
   "name": "dsh-duxing",
   "version": "0.1.0",
   "private": true,
-  "description": "「笃行」技能包：PDCA 编排（duxing-core）＋ 一遍成/证据先行/错题本三个功能技能 ＋ 技能路由（skill-router），以 DeepSeek Harness 插件形式随包装载。",
+  "description": "「笃行」技能包：PDCA 编排（duxing-core）＋ 一遍成 / 证据先行 / 置信卡 / 产出核验 / 错题本 / 技能路由 / 自我复盘，共 8 个平台无关的 SKILL.md 技能",
   "type": "module",
   "main": "index.js",
   "exports": {

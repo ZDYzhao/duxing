@@ -1,6 +1,6 @@
 # dsh-duxing · 笃行技能包（DeepSeek Harness 插件）
 
-把「笃行」体系里的五个 SKILL.md 技能打包成一个 DSH 插件：装上以后，这五个技能直接出现在
+把「笃行」体系里的八个 SKILL.md 技能打包成一个 DSH 插件：装上以后，这八个技能直接出现在
 DSH 的技能目录里，模型按 description 自动触发，你也可以点名加载。
 
 **这个插件只是壳。** 技能正文、版本、规则全在 `skills/<技能名>/SKILL.md`，这里不发号施令、
@@ -9,8 +9,8 @@ DSH 的技能目录里，模型按 description 自动触发，你也可以点名
 
 ## 装了以后有什么变化
 
-- 技能列表里多出 5 个技能，来源标记为 `dsh-duxing`（随包技能，优先级 600）：
-  `duxing-core`、`first-try-right`、`evidence-first`、`mistake-notebook`、`skill-router`。
+- 技能列表里多出 8 个技能，来源标记为 `dsh-duxing`（随包技能，优先级 600）：
+  `duxing-core`、`first-try-right`、`evidence-first`、`info-credibility`、`deliverable-verify`、`mistake-notebook`、`skill-router`、`self-review`。
 - 模型可调用（`modelInvocable`），用户也可点名加载（`userInvocable`），与其他技能一视同仁。
 - **不新增工具**，不改工具白名单，不改系统提示，不改工作区文件。
 - 技能正文是 `SKILL.md` 去掉 frontmatter 后的部分；`references/` 等附属文件按技能里的相对路径

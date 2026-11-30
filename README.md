@@ -2,15 +2,17 @@
 
 让 AI「一次做对、结论可信、越用越强」的技能集。名字取自《中庸》：博学之，审问之，慎思之，明辨之，**笃行**之。
 
-一套 PDCA 工作方法，封装为七个**平台无关的 SKILL.md 技能**，任何支持技能/指令机制的 AI 都可加载使用（Claude Skills、Cursor、YOYO Claw、自定义 GPTs 指令等）。
+一套 PDCA 工作方法，封装为八个**平台无关的 SKILL.md 技能**，任何支持技能/指令机制的 AI 都可加载使用（Claude Skills、Cursor、YOYO Claw、自定义 GPTs 指令等）。
 
 ## 核心理念：PDCA 闭环
 
 ```
 P (计划)  first-try-right   先对齐再动手，拒绝返工        ← 5W2H 定目标
 D (执行)  mistake-notebook  动手前翻错题本，规避前车之鉴   ← 5S 维护
-C (检查)  evidence-first    交活前溯源核查，每条结论有据
-A (处置)  mistake-notebook  确认的坑立即记录，成为下次 D 的输入
+C (检查)  C1 evidence-first   溯源：每条结论有出处
+         C2 info-credibility 置信卡：这条断言能说多硬（五维 20 分）
+         C3 deliverable-verify  核验：换执行者看产物，输出 PASS/FAIL + 未验项
+A (处置)  mistake-notebook  确认的坑立即记录；复发≥2 次固化成可跑检查（门禁）
         ↺ 错题回流，系统随使用自我进化
 ```
 
@@ -18,15 +20,16 @@ A (处置)  mistake-notebook  确认的坑立即记录，成为下次 D 的输�
 
 | 技能 | PDCA 角色 | 一句话 |
 |---|---|---|
-| [duxing-core](skills/duxing-core/SKILL.md) | 编排层（可选） | 按 PDCA 循环调度下面三个技能 |
-| [first-try-right](skills/first-try-right/SKILL.md) | P · 计划 | 一遍成：定目标（5W2H）→定路径→细化→需求卡，四级确认后才执行 |
-| [evidence-first](skills/evidence-first/SKILL.md) | C · 检查 | 证据优先：每条结论可溯源，给不出证据就标「待核实」 |
-| [mistake-notebook](skills/mistake-notebook/SKILL.md) | D/A · 执行与处置 | 错题本：确认的坑立即记，同类操作前先翻，按 5S 循环维护 |
+| [duxing-core](skills/duxing-core/SKILL.md) | 编排层（可选） | 按 PDCA 调度各技能；检查阶段固定三道关（C1 溯源 / C2 强度 / C3 核验） |
+| [first-try-right](skills/first-try-right/SKILL.md) | P · 计划 | 一遍成：5W2H 定目标 → 定路径 → 细化 → 需求卡（**含验收方案**），四级确认后才执行 |
+| [evidence-first](skills/evidence-first/SKILL.md) | C1 · 溯源 | 证据优先：每条结论可溯源；七类触发场景（含「不存在/数量/因果」下结论前先取证） |
+| [info-credibility](skills/info-credibility/SKILL.md) | C2 · 强度 | 十维 ICS 评外部信息 + 五维置信卡评自家断言；含可达性三档、每维取证渠道、检索式模板、境内外源清单、证据清单 |
+| [deliverable-verify](skills/deliverable-verify/SKILL.md) | C3 · 核验 | 换执行者核交付物：可判定断言 → PASS/FAIL + 证据 + 未验项；验收器必须能说「不行」 |
+| [mistake-notebook](skills/mistake-notebook/SKILL.md) | D/A · 执行与处置 | 错题本：确认的坑立即记；**复发≥2 次固化成可跑检查**（门禁/脚本），只写文档不算处置 |
 | [skill-router](skills/skill-router/SKILL.md) | 装备层（可选） | 技能路由：动手前自动检索本机技能库，选对工具再开工 |
 | [self-review](skills/self-review/SKILL.md) | 可选增强（默认不启用） | 自我复盘：用户授权的个人档案库，基于证据客观评价、认知纠偏，隐私三不进 |
-| [info-credibility](skills/info-credibility/SKILL.md) | 可选增强（默认不启用） | 信息可信度评分（ICS）：外部信息十维打分 + 封顶规则，逐维附证据，专治谣言/软文/AI 假消息 |
 
-四个功能技能各自独立可用；`duxing-core` 是可选的编排层，把 PDCA 三者串成闭环；`skill-router` 是可选的装备层，与 first-try-right 联动，在「定路径」阶段就为子任务标定执行技能，缺工具当场暴露不返工。`self-review` 与 `info-credibility` 为可选增强件，不启用不影响核心闭环。
+六个功能技能（P/C1/C2/C3/A 各一件）各自独立可用；`duxing-core` 是可选的编排层，把 PDCA 串成闭环；`skill-router` 是可选的装备层，与 first-try-right 联动，在「定路径」阶段就为子任务标定执行技能，缺工具当场暴露不返工。`self-review` 与 `info-credibility` 为可选增强件，不启用不影响核心闭环。
 
 ## 安装
 
