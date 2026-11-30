@@ -42,7 +42,7 @@ description: 「笃行」PDCA 编排层（v3.3）——让任意 AI 按 PDCA 调
 
 **验收方案在 P 阶段定**：交付物类型 → 检查器（优先现成）→ 判定断言 → 谁来核（G1 程序/G2 新上下文/G3 另一模型/G4 用户）。用户确认需求卡时，等于同时确认了「怎么验」——不要等交付时再想怎么核。
 
-定路径前：若涉及命令行/脚本、浏览器自动化、批量文件处理或平台发布，先翻 mistake-notebook 的 `mistake-notebook/references/MISTAKES.md`，把命中的坑写成方案约束。
+定路径前：若涉及命令行/脚本、浏览器自动化、批量文件处理或平台发布，先翻 **mistake-notebook 技能包内**的 `references/MISTAKES.md`，把命中的坑写成方案约束。
 
 ## D · 执行 —— 按需求卡执行
 
@@ -86,7 +86,7 @@ python %USERPROFILE%\.dsh\guards\run_guards.py --only sync
 
 **写门禁三要求**：必须能 FAIL（拿真反例验过）｜报错带修法｜门禁自身出错算 FAIL。
 **防腐烂**：`registry` 门禁查 manifest 与脚本双向对齐；长期不红且错题半年未复发可退役（删前留档）。
-细则见 `mistake-notebook/references/固化-可复用检查.md`。
+细则见 **mistake-notebook 技能包内**的 `references/固化-可复用检查.md`（跨技能引用：需同时安装 mistake-notebook）。
 
 ## 输出格式
 
