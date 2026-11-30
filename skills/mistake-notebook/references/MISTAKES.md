@@ -2854,7 +2854,7 @@
   ④ 恢复路径（按成本排序）：手机上点「允许 USB 调试吗？→ 允许」（**保留 5555 通道**，点完 `adb connect 192.168.x.x:5555` 即可直接拿到无线冗余）／拔插数据线（弹窗会重新出现）／最后才是撤销-再授权；
   ⑤ **纪律**：动手前先翻错题本——同族条目「手机自动化只有 USB 单通道」就在场景索引表里，本轮没先翻就动手，属可避免的复现。
 - **复发/复用**：1（同族：2026-10-29「手机自动化只有 USB 单通道 → 一掉线全盘失联」；本条是该条"无备用通道"在**同一天第二次**复现——上次诱因是物理掉线，这次是**我自己的连接类配置动作**）
-- **证据**：`adb tcpip 5555` → `restarting in TCP mode port: 5555`；`adb connect 192.168.x.x:5555` → `failed to authenticate to 192.168.x.x:5555`；`adb devices` → `<device-id> unauthorized` + `192.168.x.x:5555 unauthorized`；`adb shell` → `adb.exe: device unauthorized`；`Test-Connection 192.168.x.x -Count 2 -Quiet` = True；端口扫描仅 `OPEN 5555`；桌面截图 `kernel/pc_screen.png`（唯一窗口 = 应用窗口，无投屏）；`C:\Users\user\AppData\Roaming\O+Connect\data\usb_persist.jsonl` 内登记设备为 `一加12 / PYB110`
+- **证据**：`adb tcpip 5555` → `restarting in TCP mode port: 5555`；`adb connect 192.168.x.x:5555` → `failed to authenticate to 192.168.x.x:5555`；`adb devices` → `<device-id> unauthorized` + `192.168.x.x:5555 unauthorized`；`adb shell` → `adb.exe: device unauthorized`；`Test-Connection 192.168.x.x -Count 2 -Quiet` = True；端口扫描仅 `OPEN 5555`；桌面截图 `kernel/pc_screen.png`（唯一窗口 = 应用窗口，无投屏）；`%USERPROFILE%\AppData\Roaming\O+Connect\data\usb_persist.jsonl` 内登记设备为 `一加12 / PYB110`
 
 ### 2026-10-30 · 长按菜单必须用"像素真值法"读：视觉模型读菜单小字不可靠，裁剪也要按真值
 - **类型**：经验 + 错题（拿视觉模型的输出当判据，差点得出相反结论）
