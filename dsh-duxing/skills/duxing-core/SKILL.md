@@ -42,7 +42,7 @@ description: 「笃行」PDCA 编排层（v3.3）——让任意 AI 按 PDCA 调
 
 **验收方案在 P 阶段定**：交付物类型 → 检查器（优先现成）→ 判定断言 → 谁来核（G1 程序/G2 新上下文/G3 另一模型/G4 用户）。用户确认需求卡时，等于同时确认了「怎么验」——不要等交付时再想怎么核。
 
-定路径前：若涉及命令行/脚本、浏览器自动化、批量文件处理或平台发布，先翻 mistake-notebook 的 `references/MISTAKES.md`，把命中的坑写成方案约束。
+定路径前：若涉及命令行/脚本、浏览器自动化、批量文件处理或平台发布，先翻 mistake-notebook 的 `mistake-notebook/references/MISTAKES.md`，把命中的坑写成方案约束。
 
 ## D · 执行 —— 按需求卡执行
 
