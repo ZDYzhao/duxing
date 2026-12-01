@@ -6,7 +6,7 @@
 
 ## 环境
 
-- 任意支持 Skill（SKILL.md）机制的 YOYO Claw 客户端（开发验证版本：荣耀 AI 智造创新赛赛事专用包）
+- 任意支持 Skill（SKILL.md）机制的客户端。本机验证环境：DeepSeek Harness；另验证过：YOYO Claw
 - 操作系统：Windows / macOS / Linux 均可（纯提示词文档，无平台相关代码）
 - 最佳效果需要助手具备：文件读取、图像查看、历史对话搜索、长期记忆四类工具；缺少某类工具时对应规则自动降级为"标注待核实"
 

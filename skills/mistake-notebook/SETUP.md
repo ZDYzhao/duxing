@@ -6,7 +6,7 @@
 
 ## 环境
 
-- 任意支持 Skill（SKILL.md）机制的客户端。本机验证环境：DeepSeek Harness；历史验证环境：YOYO Claw（荣耀 AI 智造创新赛赛事专用包）
+- 任意支持 Skill（SKILL.md）机制的客户端。本机验证环境：DeepSeek Harness；另验证过：YOYO Claw
 - 操作系统：Windows / macOS / Linux 均可（纯提示词文档，无平台相关代码）
 - 最佳效果需要助手具备文件读写能力；无写权限时降级为"输出条目请用户合并"
 

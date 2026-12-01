@@ -7,7 +7,7 @@
 
 ## 环境
 
-- 任意支持 Skill（SKILL.md）机制的 YOYO Claw 客户端（开发验证版本：荣耀 AI 智造创新赛赛事专用包）
+- 任意支持 Skill（SKILL.md）机制的客户端。本机验证环境：DeepSeek Harness；另验证过：YOYO Claw
 - 操作系统：Windows 开发验证；脚本为纯标准库，macOS / Linux 理论可用
 - 需要助手具备：Shell 命令执行、文件读写两类工具
 
