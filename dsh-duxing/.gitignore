@@ -1,3 +1,0 @@
-# skill-router 的索引是环境相关的缓存（含本机绝对路径），由 scripts/build_index.py 生成，
-# 与本仓库根目录 .gitignore 的约定一致：不进版本库，首次路由时自动重建。
-skills/skill-router/scripts/index.json

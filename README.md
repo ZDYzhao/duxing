@@ -31,6 +31,11 @@ A (处置)  mistake-notebook  确认的坑立即记录；复发≥2 次固化成
 
 六个功能技能（P/C1/C2/C3/A 各一件）各自独立可用；`duxing-core` 是可选的编排层，把 PDCA 串成闭环；`skill-router` 是可选的装备层，与 first-try-right 联动，在「定路径」阶段就为子任务标定执行技能，缺工具当场暴露不返工。`self-review` 与 `info-credibility` 为可选增强件，不启用不影响核心闭环。
 
+## DSH 插件在哪个仓
+
+DeepSeek Harness 的插件壳（`dsh-duxing`）已拆到独立仓库：`ZDYzhao/DuXing-for-DSH`。
+本仓只管**技能规则本体**，不再带插件壳；插件仓的 `skills/` 是由 `tools/sync_skills.py` 从本仓同步的生成物。
+
 ## 平台无关：非 DSH 环境怎么用
 
 **技能本体是纯 Markdown，不依赖任何运行时。** `dsh-duxing/` 只是 DSH 的适配壳（读 frontmatter 注册技能），

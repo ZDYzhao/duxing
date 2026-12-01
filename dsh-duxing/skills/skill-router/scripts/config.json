@@ -1,4 +1,0 @@
-{
-  "scan_roots": ["~/.dsh/skills", "~/.magicore/accounts/*/skills"],
-  "exclude": []
-}

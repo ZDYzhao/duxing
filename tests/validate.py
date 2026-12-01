@@ -52,26 +52,7 @@ def main():
                     if not os.path.exists(os.path.join(d, ref)):
                         problems.append("%s: 引用不存在 %s" % (n, ref))
 
-    # 插件白名单
-    js = os.path.join(ROOT, "dsh-duxing", "index.js")
-    if os.path.exists(js):
-        js_text = open(js, encoding="utf-8").read()
-        m = re.search(r"SKILL_NAMES\s*=\s*\[([^\]]*)\]", js_text, re.S)
-        if m:
-            listed = re.findall(r"['\"]([\w\-]+)['\"]", m.group(1))
-            plugin_dir = os.path.join(ROOT, "dsh-duxing", "skills")
-            if os.path.isdir(plugin_dir):
-                present = sorted(d for d in os.listdir(plugin_dir) if os.path.isdir(os.path.join(plugin_dir, d)))
-                missing = [x for x in present if x not in listed]
-                if missing:
-                    problems.append("dsh-duxing: 白名单漏了 %s" % missing)
-                for x in listed:
-                    if x not in present:
-                        problems.append("dsh-duxing: 白名单里的 %s 没有对应目录" % x)
-                for x in present:
-                    for f in ("README.md", "SETUP.md"):
-                        if not os.path.exists(os.path.join(plugin_dir, x, f)):
-                            problems.append("dsh-duxing/skills/%s: 缺 %s" % (x, f))
+    # 插件壳已拆到 DuXing-for-DSH 仓，本仓不再校验插件白名单
 
     # LICENSE 署名
     for root, dirs, files in os.walk(ROOT):
