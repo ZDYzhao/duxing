@@ -12,6 +12,8 @@
     python3 tools/install.py --target ~/my-agent/skills
     python3 tools/install.py --platform claude --dry-run
 """
+
+# 注意：Windows 上用 `python`（或 `py -3`）代替 `python3`。
 import argparse
 import json
 import os

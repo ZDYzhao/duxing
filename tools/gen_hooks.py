@@ -4,6 +4,8 @@
 注意：**这些配置没有在任何真实客户端上验证过**。各平台事件名、阻断字段、配置路径都不同，
 落地后必须按 README 的反例清单逐条实测（见 docs/hooks-实测清单.md）。
 """
+
+# 注意：Windows 上用 `python`（或 `py -3`）代替 `python3`。
 import argparse
 import json
 import os

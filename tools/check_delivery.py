@@ -12,6 +12,8 @@
     <!-- DUXING-REVIEW:end -->
 退出码 0 = 有评级块；2 = 缺失（可直接被 hook 当阻断信号）。
 """
+
+# 注意：Windows 上用 `python`（或 `py -3`）代替 `python3`。
 import argparse
 import re
 import sys

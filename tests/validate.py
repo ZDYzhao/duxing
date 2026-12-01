@@ -76,6 +76,25 @@ def check_paths(root):
         print("  提示：%s 存在（本地生成，已被 .gitignore 忽略，不入库）" % idx)
 
 
+def check_platform_assumptions(root):
+    """不变量：可执行指令里不许出现只在一个平台成立的写法。"""
+    win_only = re.compile(r"%USERPROFILE%|%APPDATA%|\$env:[A-Za-z]")
+    for base in ("skills",):
+        for r, dirs, files in os.walk(os.path.join(root, base)):
+            dirs[:] = [d for d in dirs if d not in ("__pycache__",)]
+            for fn in files:
+                if not fn.endswith(".md"):
+                    continue
+                p = os.path.join(r, fn)
+                for i, ln in enumerate(open(p, encoding="utf-8").read().splitlines(), 1):
+                    if win_only.search(ln) and "Windows" not in ln and "windows" not in ln:
+                        rel = os.path.relpath(p, root)
+                        # 历史记录（MISTAKES）允许保留原样，只查规则/说明文件
+                        if "MISTAKES" in rel or "/archive/" in rel or "transcripts" in rel:
+                            continue
+                        problems.append("%s:%d 用了 Windows 专属写法却没标 Windows：%s" % (rel, i, ln.strip()[:60]))
+
+
 def main():
     names = sorted(d for d in os.listdir(SKILLS_DIR) if os.path.isdir(os.path.join(SKILLS_DIR, d)))
     for n in names:
@@ -98,6 +117,7 @@ def main():
 
     check_new_invariants(ROOT)
     check_paths(ROOT)
+    check_platform_assumptions(ROOT)
 
     # 插件壳已拆到 DuXing-for-DSH 仓，本仓不再校验插件白名单
 

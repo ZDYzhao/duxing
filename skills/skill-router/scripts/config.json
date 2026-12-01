@@ -1,4 +1,8 @@
 {
-  "scan_roots": ["~/.dsh/skills", "~/.magicore/accounts/*/skills"],
-  "exclude": []
+  "scan_roots": [
+    "~/.dsh/skills",
+    "~/.magicore/accounts/*/skills"
+  ],
+  "exclude": [],
+  "_note": "scan_roots 是示例：按你自己平台的技能目录改。~/.dsh/skills 是 DeepSeek Harness 的路径，Claude Code 用 ~/.claude/skills，Cursor 用项目内 .cursor/rules，其它客户端看它的文档。"
 }

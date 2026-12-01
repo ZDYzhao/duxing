@@ -20,6 +20,8 @@ Gemini 用 decision、Copilot 用平台字段——互不通用，写错会静�
     echo '{"hook_event_name":"Stop","text":"..."}' | python3 tools/duxing-guard.py
     python3 tools/duxing-guard.py --selftest
 """
+
+# 注意：Windows 上用 `python`（或 `py -3`）代替 `python3`。
 import json
 import os
 import re

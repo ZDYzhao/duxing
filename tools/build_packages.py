@@ -6,6 +6,8 @@
 
 两个包都写 Unix 属性 + UTF-8 文件名标志，macOS 自带 unzip 也能解。
 """
+
+# 注意：Windows 上用 `python`（或 `py -3`）代替 `python3`。
 import os
 import subprocess
 import zipfile

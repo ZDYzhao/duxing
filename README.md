@@ -87,6 +87,17 @@ Hook 落地必须实测，别信"配置写对了"：见 `docs/hooks-实测清单
 python3 tests/validate.py      # 静态校验：目录/文档/frontmatter/白名单/署名；有问题退出码 1
 ```
 
+## 跨平台约定（读之前先看这一段）
+
+**所有命令都按这个约定写，两种系统都能照做**：
+
+- 路径一律用 `~/`（macOS / Linux 直接可用；Windows 的 PowerShell 也认 `~`，或换成 `%USERPROFILE%`）；
+- 命令里的 `python3`：macOS / Linux 直接用；**Windows 换成 `python`**（有 `py` 启动器时用 `py -3`）；
+- 换行：仓库里存的是 LF，Windows 上克隆后可能显示为 CRLF，不影响运行；
+- 文件名含中文：仓库与发行包都用 UTF-8 存储，`unzip` / PowerShell `Expand-Archive` 都能正常解；
+- 需要 Python 的地方：`tools/` 下脚本要求 **Python 3.9+**，只用标准库，不装任何第三方包；
+- 不需要 Python 的地方：只要 `SKILL.md` 就能用——纯 Markdown，任何平台、任何模型都能读。
+
 ## 安装
 
 **不要假设路径**：各平台的技能目录不同，装错位置等于没装。先看下表，或用 `tools/install.py --list-platforms` 查。

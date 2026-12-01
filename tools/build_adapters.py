@@ -9,6 +9,8 @@
 
 设计：skills/ 是唯一规则源；平台目录是生成物，禁止反向修改。
 """
+
+# 注意：Windows 上用 `python`（或 `py -3`）代替 `python3`。
 import argparse
 import filecmp
 import json
