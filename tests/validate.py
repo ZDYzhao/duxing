@@ -95,6 +95,70 @@ def check_platform_assumptions(root):
                         problems.append("%s:%d 用了 Windows 专属写法却没标 Windows：%s" % (rel, i, ln.strip()[:60]))
 
 
+def _iter_text_targets(root):
+    """要检查编码/换行的文件：技能文档、工具脚本、测试、根 README。"""
+    for base in ("skills", "tools", "tests"):
+        d = os.path.join(root, base)
+        for r, dirs, files in os.walk(d):
+            dirs[:] = [x for x in dirs if x not in ("__pycache__", ".git")]
+            for fn in files:
+                if fn.endswith((".md", ".py", ".json", ".yml", ".yaml", ".txt")):
+                    yield os.path.join(r, fn)
+    p = os.path.join(root, "README.md")
+    if os.path.exists(p):
+        yield p
+
+
+def check_encoding_and_newlines(root):
+    """不变量：文本文件不带 BOM、不出现 CRLF（台账 5 / 台账 4）。
+
+    在 git 仓库里优先查 blob（避开 Windows checkout 的 autocrlf 干扰）；
+    不是 git 仓库时退回查工作区文件。
+    """
+    import subprocess
+    is_git = os.path.isdir(os.path.join(root, ".git"))
+    tracked = set()
+    if is_git:
+        r = subprocess.run(["git", "-C", root, "ls-files", "-z"], capture_output=True)
+        if r.returncode == 0:
+            tracked = {x for x in r.stdout.decode("utf-8", "ignore").split("\0") if x}
+
+    for p in _iter_text_targets(root):
+        rel = os.path.relpath(p, root).replace(os.sep, "/")
+        if is_git and tracked and rel not in tracked:
+            continue
+        try:
+            if is_git and rel in tracked:
+                r = subprocess.run(["git", "-C", root, "show", "HEAD:" + rel], capture_output=True)
+                raw = r.stdout if r.returncode == 0 else open(p, "rb").read()
+            else:
+                raw = open(p, "rb").read()
+        except Exception:
+            continue
+        if raw.startswith(b"\xef\xbb\xbf"):
+            problems.append("%s: 带 BOM（会用 PS 5.1 的 Set-Content 写出 BOM，统一用 Python 写）" % rel)
+        if b"\r\n" in raw:
+            problems.append("%s: 含 CRLF 换行（仓库统一 LF，否则别人 diff 整个文件）" % rel)
+
+def check_windows_only_instruction(root):
+    """不变量：可执行命令里不许出现未标注的 Windows 专属写法（台账 1）。"""
+    bad = re.compile(r"%USERPROFILE%|%APPDATA%|\$env:[A-Za-z]")
+    allow = re.compile(r"Windows|windows|台账|回归清单")
+    for base in ("skills", "tools"):
+        for r, dirs, files in os.walk(os.path.join(root, base)):
+            dirs[:] = [x for x in dirs if x not in ("__pycache__", ".git")]
+            for fn in files:
+                if not fn.endswith((".md", ".py")):
+                    continue
+                p = os.path.join(r, fn)
+                rel = os.path.relpath(p, root).replace(os.sep, "/")
+                if "MISTAKES" in rel or "/archive/" in rel or "transcripts" in rel:
+                    continue
+                for i, ln in enumerate(open(p, encoding="utf-8", errors="ignore").read().splitlines(), 1):
+                    if bad.search(ln) and not allow.search(ln):
+                        problems.append("%s:%d 用了 Windows 专属写法却没标 Windows" % (rel, i))
+
+
 def main():
     names = sorted(d for d in os.listdir(SKILLS_DIR) if os.path.isdir(os.path.join(SKILLS_DIR, d)))
     for n in names:
@@ -118,6 +182,7 @@ def main():
     check_new_invariants(ROOT)
     check_paths(ROOT)
     check_platform_assumptions(ROOT)
+    check_encoding_and_newlines(ROOT)
 
     # 插件壳已拆到 DuXing-for-DSH 仓，本仓不再校验插件白名单
 
