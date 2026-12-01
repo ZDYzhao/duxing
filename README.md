@@ -89,9 +89,25 @@ python3 tests/validate.py      # 静态校验：目录/文档/frontmatter/白名
 
 ## 安装
 
-**通用方式**：把需要的技能文件夹复制到你的 AI 平台的技能/指令目录，或将 `SKILL.md` 内容作为系统指令注入。
+**不要假设路径**：各平台的技能目录不同，装错位置等于没装。先看下表，或用 `tools/install.py --list-platforms` 查。
 
-**YOYO Claw**：客户端「设置 → 技能管理 → 导入技能」，选择对应技能文件夹（或打包的 ZIP）。
+| 平台 | 技能放哪 | 说明 |
+|---|---|---|
+| Claude Code / Claude Skills | `~/.claude/skills/` | 官方技能目录；`--platform claude` 直接装 |
+| Cursor | `.cursor/rules/` | Cursor 用 rules 不是 skills；用 `--target .cursor/rules` |
+| DeepSeek Harness | `~/.dsh/skills/` | 也可以用 `DuXing-for-DSH` 插件一行装 |
+| Codex CLI / Gemini CLI | 无统一技能目录 | 用 `--target` 指到它自己的配置目录，或把 `SKILL.md` 注入系统提示 |
+| 任意聊天客户端 | 无需落盘 | 把 `SKILL.md` 内容拼进系统提示/首轮对话即可 |
+| 鸿蒙 / 移动端 | 视客户端而定 | 一般只有指令层可用；`tools/` 里的脚本需要 Python，通常跑不了 |
+
+```bash
+python3 tools/install.py --list-platforms          # 先看表
+python3 tools/install.py --platform claude         # 按平台预设装
+python3 tools/install.py --target ~/my-agent/skills  # 自己指定
+python3 tools/install.py --platform claude --dry-run # 只看不动
+```
+
+脚本装完会打印一段「哪些技能默认不参与」的告知（`info-credibility`、`self-review` 默认关），**别跳过那段**。
 
 每个技能目录内含自己的 `README.md`（实战案例）和 `SETUP.md`（配置方法）。
 

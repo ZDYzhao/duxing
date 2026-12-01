@@ -61,6 +61,21 @@ def check_new_invariants(root):
             problems.append("缺工具：tools/%s" % tool)
 
 
+def check_paths(root):
+    """不变量：通用包不得把某个客户端的路径当默认安装位置。"""
+    p = os.path.join(root, "tools", "install.py")
+    if os.path.exists(p):
+        t = open(p, encoding="utf-8").read()
+        if 'default=os.path.join(os.path.expanduser("~"), ".dsh", "skills")' in t:
+            problems.append("install.py: 仍把 ~/.dsh/skills 当默认安装路径（通用包不该猜平台）")
+        if "--list-platforms" not in t:
+            problems.append("install.py: 缺 --list-platforms（各平台路径不同，得让用户能看到）")
+    # 生成物不得入库
+    idx = os.path.join("skills", "skill-router", "scripts", "index.json")
+    if os.path.exists(os.path.join(root, idx)):
+        print("  提示：%s 存在（本地生成，已被 .gitignore 忽略，不入库）" % idx)
+
+
 def main():
     names = sorted(d for d in os.listdir(SKILLS_DIR) if os.path.isdir(os.path.join(SKILLS_DIR, d)))
     for n in names:
@@ -82,6 +97,7 @@ def main():
                         problems.append("%s: 引用不存在 %s" % (n, ref))
 
     check_new_invariants(ROOT)
+    check_paths(ROOT)
 
     # 插件壳已拆到 DuXing-for-DSH 仓，本仓不再校验插件白名单
 
