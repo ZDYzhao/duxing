@@ -31,6 +31,32 @@ A (处置)  mistake-notebook  确认的坑立即记录；复发≥2 次固化成
 
 六个功能技能（P/C1/C2/C3/A 各一件）各自独立可用；`duxing-core` 是可选的编排层，把 PDCA 串成闭环；`skill-router` 是可选的装备层，与 first-try-right 联动，在「定路径」阶段就为子任务标定执行技能，缺工具当场暴露不返工。`self-review` 与 `info-credibility` 为可选增强件，不启用不影响核心闭环。
 
+## 平台无关：非 DSH 环境怎么用
+
+**技能本体是纯 Markdown，不依赖任何运行时。** `dsh-duxing/` 只是 DSH 的适配壳（读 frontmatter 注册技能），
+其它平台直接拿 `skills/<名字>/SKILL.md` 用即可，不需要装这个壳：
+
+| 平台 | 怎么装 |
+|---|---|
+| DeepSeek Harness | 装 `dsh-duxing` 插件（读 `skills/` 注册 8 个技能），或把目录放进 `~/.dsh/skills/` |
+| Claude Skills / Claude Code | 把 `skills/*/` 整个目录放进技能目录（`~/.claude/skills/` 或项目内） |
+| Cursor / Windsurf 等 Rules | 把 `SKILL.md` 内容粘进 `.cursor/rules/*.mdc`，或按目录放自定义规则 |
+| 任意支持系统提示词的工具 | 把需要的 `SKILL.md` 拼进系统提示，或作为首轮附件投喂 |
+| 纯手工使用 | 直接打开 `SKILL.md` 照着做也能用——它的正文本身就是可执行的检查清单 |
+
+两条注意：
+
+1. **门禁（guards）不随包发布**：`duxing-core` 的 Step 0 提到 `~/.dsh/guards/run_guards.py`，
+   那是本机环境的一部分；没有就跳过并注明「门禁不可用」，不影响其余规则。
+2. **`skill-router` 需要一个技能索引**：`python3 scripts/build_index.py` 在本地生成 `scripts/index.json`
+   （不入库、不随包发布），没生成时它按「无索引」降级。
+
+## 交付自检
+
+```bash
+python3 tests/validate.py      # 静态校验：目录/文档/frontmatter/白名单/署名；有问题退出码 1
+```
+
 ## 安装
 
 **通用方式**：把需要的技能文件夹复制到你的 AI 平台的技能/指令目录，或将 `SKILL.md` 内容作为系统指令注入。

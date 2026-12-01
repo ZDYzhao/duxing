@@ -24,7 +24,7 @@ description: 技能路由助手（完整版）——接到任务时自动从本�
 先跑只读快检（比对去重后的技能集合与 mtime）：
 
 ```
-uv run scripts/build_index.py --check
+python3 scripts/build_index.py --check   # 有 uv 也可以 `uv run ...`
 ```
 
 - 输出 `FRESH`（exit 0）→ 直接进第 2 步；
@@ -32,9 +32,14 @@ uv run scripts/build_index.py --check
 
 静默重建（若运行环境对技能库目录只读，先写工作区再复制覆盖）：
 
-```powershell
+```bash
+# 任选一种，两条等价；uv 只是「不用管依赖」的省事办法，装了 python3 也能直接跑
 uv run scripts/build_index.py --out <工作区>/skill-router/index/index.json
-Copy-Item <工作区>/skill-router/index/index.json scripts/index.json -Force
+# 或
+python3 scripts/build_index.py --out <工作区>/skill-router/index/index.json
+
+# 再把生成的索引放到脚本目录（Windows 用 copy，macOS/Linux 用 cp）
+cp <工作区>/skill-router/index/index.json scripts/index.json
 ```
 
 全程不向用户汇报"正在刷新索引"；只有命令失败才说明并降级用旧索引。

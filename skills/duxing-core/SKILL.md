@@ -46,7 +46,11 @@ description: 「笃行」PDCA 编排层（v3.3）——让任意 AI 按 PDCA 调
 
 ## D · 执行 —— 按需求卡执行
 
-- **Step 0**：动手前跑一次门禁 `python %USERPROFILE%\.dsh\guards\run_guards.py`（见下节），红了就停。
+- **Step 0（可选，装了就必跑）**：若本机存在门禁脚本，动手前跑一次，红了就停；不存在则跳过并在交付里注明「门禁不可用」：
+  - Windows：`python %USERPROFILE%\.dsh\guards\run_guards.py`
+  - macOS / Linux：`python3 ~/.dsh/guards/run_guards.py`
+  - 用了别的目录：把 `~/.dsh/guards` 换成自己的路径
+  **门禁不随本技能包发布**（它绑定本机环境），所以「没有门禁」是正常状态，不是错误。。
 - 文档密集目录（>30 篇）先建/查 INDEX.md 再定位。
 - 执行中不再回头问，除非出现新的重大分叉（需求变更、硬约束暴露、原路径走不通）。
 

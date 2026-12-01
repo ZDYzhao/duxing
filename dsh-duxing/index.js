@@ -38,8 +38,11 @@ const SKILL_NAMES = [
   'duxing-core',
   'first-try-right',
   'evidence-first',
+  'info-credibility',
+  'deliverable-verify',
   'mistake-notebook',
   'skill-router',
+  'self-review',
 ]
 
 /** 与 DSH `BUNDLED_SKILL_RANK` 对齐：随包技能的标准优先级。 */
