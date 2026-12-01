@@ -33,8 +33,19 @@ A (处置)  mistake-notebook  确认的坑立即记录；复发≥2 次固化成
 
 ## DSH 插件在哪个仓
 
-DeepSeek Harness 的插件壳（`dsh-duxing`）已拆到独立仓库：`ZDYzhao/DuXing-for-DSH`。
-本仓只管**技能规则本体**，不再带插件壳；插件仓的 `skills/` 是由 `tools/sync_skills.py` 从本仓同步的生成物。
+DeepSeek Harness 的插件壳已拆到独立仓库：**[ZDYzhao/DuXing-for-DSH](https://github.com/ZDYzhao/DuXing-for-DSH)**。
+本仓只管**技能规则本体**，不再带插件壳。
+
+**改完技能不会自动进插件**，要同步一次：
+
+```bash
+git clone https://github.com/ZDYzhao/DuXing-for-DSH.git
+cd DuXing-for-DSH && python3 tools/sync_skills.py ../duxing-repo   # 主仓路径按实际改
+git add -A && git commit -m "sync skills from duxing@<commit>" && git push
+```
+
+插件仓的 `skills/` 是生成物、**不要手改**；`SKILLS_COMMIT` 记录这份副本取自主仓哪个提交，
+对不上就是没同步——这也是判断"插件是不是最新"的唯一依据。
 
 ## 平台无关：非 DSH 环境怎么用
 
