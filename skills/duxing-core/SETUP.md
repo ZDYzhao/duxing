@@ -38,7 +38,7 @@
 只要缺其中一段，说明对应技能没启用或没被触发（不是"通过"）。
 
 **验证「固化」**：把状态文件的「最后更新」改成 4 天前，再跑
-`python %USERPROFILE%\.dsh\guards\run_guards.py`，应见 `FAIL resume_card`。
+`python ~/.dsh/guards/run_guards.py`，应见 `FAIL resume_card`。
 
 ## 支撑文件说明
 

@@ -112,9 +112,9 @@ description: 「笃行」PDCA 编排层（v3.3）——让任意 AI 按 PDCA 调
 ```
 
 ```bash
-python %USERPROFILE%\.dsh\guards\run_guards.py            # 任务开始/交付前（when=always）
-python %USERPROFILE%\.dsh\guards\run_guards.py --all      # 连写盘前门禁一起跑
-python %USERPROFILE%\.dsh\guards\run_guards.py --only sync
+python ~/.dsh/guards/run_guards.py            # 任务开始/交付前（when=always）
+python ~/.dsh/guards/run_guards.py --all      # 连写盘前门禁一起跑
+python ~/.dsh/guards/run_guards.py --only sync
 ```
 
 **写门禁三要求**：必须能 FAIL（拿真反例验过）｜报错带修法｜门禁自身出错算 FAIL。
