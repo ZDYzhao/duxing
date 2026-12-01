@@ -1,0 +1,10 @@
+{
+  "platform": "dsh",
+  "skills_subdir": "skills",
+  "target": "~/.dsh/skills",
+  "registration": "把技能目录放进 ~/.dsh/skills，或用 plugin 包注册（见 DuXing-for-DSH）",
+  "newline": "LF",
+  "hook_events": {
+    "PreToolUse": "不适用（DSH 用本地门禁 run_guards.py）"
+  }
+}

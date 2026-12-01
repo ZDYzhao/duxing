@@ -1,0 +1,11 @@
+{
+  "platform": "claude",
+  "skills_subdir": "skills",
+  "target": "~/.claude/skills",
+  "registration": "把整个目录复制到 ~/.claude/skills（Claude Skills 规范）",
+  "newline": "LF",
+  "hook_events": {
+    "PreToolUse": "duxing-guard.py",
+    "Stop": "check_delivery.py"
+  }
+}

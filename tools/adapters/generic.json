@@ -1,0 +1,8 @@
+{
+  "platform": "generic",
+  "skills_subdir": "skills",
+  "target": "任意位置",
+  "registration": "纯 Markdown：把 SKILL.md 拼进系统提示，或作为首轮附件投喂",
+  "newline": "LF",
+  "hook_events": {}
+}

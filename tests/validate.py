@@ -32,6 +32,35 @@ def check_frontmatter(name, text):
         problems.append("%s: description 超过 512 字节" % name)
 
 
+NEW_INVARIANTS = {
+    "duxing-core": ["内置五维置信卡", "三级形态", "必填项", "DUXING-REVIEW:start"],
+    "first-try-right": ["第 4.5 级", "跳过开关", "别问了直接做"],
+}
+
+
+def check_new_invariants(root):
+    for name, keys in NEW_INVARIANTS.items():
+        p = os.path.join(root, "skills", name, "SKILL.md")
+        if not os.path.exists(p):
+            problems.append("缺 SKILL.md：%s" % name)
+            continue
+        t = open(p, encoding="utf-8").read()
+        for k in keys:
+            if k not in t:
+                problems.append("%s: 缺少不变量「%s」" % (name, k))
+    # 两个可选技能必须写明默认不参与
+    for name in ("info-credibility", "self-review"):
+        p = os.path.join(root, "skills", name, "SKILL.md")
+        if os.path.exists(p):
+            d = re.search(r"^description:\s*(.+)$", open(p, encoding="utf-8").read(), re.M)
+            if not d or "显式开启" not in d.group(1):
+                problems.append("%s: description 未写明「需显式开启」" % name)
+    # 关键工具必须在
+    for tool in ("install.py", "build_adapters.py", "duxing-guard.py", "check_delivery.py", "gen_hooks.py"):
+        if not os.path.exists(os.path.join(root, "tools", tool)):
+            problems.append("缺工具：tools/%s" % tool)
+
+
 def main():
     names = sorted(d for d in os.listdir(SKILLS_DIR) if os.path.isdir(os.path.join(SKILLS_DIR, d)))
     for n in names:
@@ -51,6 +80,8 @@ def main():
                 for ref in re.findall(r"(?<![/\w\-])(?:references/[\w\-.\u4e00-\u9fa5]+\.md)", line):
                     if not os.path.exists(os.path.join(d, ref)):
                         problems.append("%s: 引用不存在 %s" % (n, ref))
+
+    check_new_invariants(ROOT)
 
     # 插件壳已拆到 DuXing-for-DSH 仓，本仓不再校验插件白名单
 

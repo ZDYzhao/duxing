@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "generated_from": "skills/",
+  "skills": [
+    {
+      "name": "duxing-core",
+      "default_enabled": true,
+      "description": "PDCA 编排层：调度下面各技能，C 阶段三道关"
+    },
+    {
+      "name": "first-try-right",
+      "default_enabled": true,
+      "description": "P·计划：四级确认 + 第 4.5 级验收方案"
+    },
+    {
+      "name": "evidence-first",
+      "default_enabled": true,
+      "description": "C1·溯源：每条结论要有出处"
+    },
+    {
+      "name": "deliverable-verify",
+      "default_enabled": true,
+      "description": "C3·核验：换执行者看产物，出 PASS/FAIL + 未验"
+    },
+    {
+      "name": "mistake-notebook",
+      "default_enabled": true,
+      "description": "D/A·错题本：记坑，复发≥2 固化成可跑检查"
+    },
+    {
+      "name": "skill-router",
+      "default_enabled": true,
+      "description": "装备层：从本机技能库路由到合适的技能"
+    },
+    {
+      "name": "info-credibility",
+      "default_enabled": false,
+      "description": "C2·强度：十维 ICS 评外部信息 + 五维置信卡（默认不参与）"
+    },
+    {
+      "name": "self-review",
+      "default_enabled": false,
+      "description": "个人档案复盘（默认不参与，需显式开启并有数据授权）"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "platform": "cursor",
+  "skills_subdir": "rules",
+  "target": ".cursor/rules",
+  "registration": "把各 SKILL.md 作为 .mdc 规则放入 .cursor/rules/（Cursor 用 rules 而非 skills 目录）",
+  "newline": "LF",
+  "hook_events": {
+    "beforeShellExecution": "duxing-guard.py",
+    "beforeSubmitPrompt": "duxing-guard.py",
+    "stop": "check_delivery.py（informational，不能阻断）"
+  }
+}

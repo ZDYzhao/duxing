@@ -47,6 +47,20 @@ git add -A && git commit -m "sync skills from duxing@<commit>" && git push
 插件仓的 `skills/` 是生成物、**不要手改**；`SKILLS_COMMIT` 记录这份副本取自主仓哪个提交，
 对不上就是没同步——这也是判断"插件是不是最新"的唯一依据。
 
+## 工具（tools/）
+
+| 脚本 | 干什么 | 入口 |
+|---|---|---|
+| `validate.py`（tests/） | 静态校验：目录/文档/frontmatter/不变量/署名 | `python3 tests/validate.py` |
+| `build_adapters.py` | 把 `skills/` 生成成各平台技能目录（只复制+换行，不改规则） | `python3 tools/build_adapters.py [--check]` |
+| `install.py` | 安装技能，并**明确告知**哪两项默认不参与 | `python3 tools/install.py --dry-run` |
+| `duxing-guard.py` | 平台无关门禁：stdin JSON，exit 0 放行 / exit 2 阻断 | `python3 tools/duxing-guard.py --selftest` |
+| `gen_hooks.py` | 按平台生成 hook 配置样例（**未实测**） | `python3 tools/gen_hooks.py` |
+| `check_delivery.py` | 校验产物里有没有评级块（`<!-- DUXING-REVIEW:start/end -->`） | `python3 tools/check_delivery.py <文件>` |
+| `build_packages.py` | 打发行包（通用技能包 / 插件包） | `python3 tools/build_packages.py` |
+
+Hook 落地必须实测，别信"配置写对了"：见 `docs/hooks-实测清单.md`。
+
 ## 平台无关：非 DSH 环境怎么用
 
 **技能本体是纯 Markdown，不依赖任何运行时。** `dsh-duxing/` 只是 DSH 的适配壳（读 frontmatter 注册技能），
