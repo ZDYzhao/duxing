@@ -59,6 +59,7 @@ def write_zip(path, entries, prefix):
 
 
 def main():
+    os.makedirs(OUT_DIR, exist_ok=True)
     all_names = head_files()
     head = git("rev-parse", "--short", "HEAD").stdout.decode().strip()
 
